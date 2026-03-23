@@ -1,0 +1,46 @@
+function speak(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  window.speechSynthesis.speak(speech);
+}
+
+function activateJarvis() {
+  const circle = document.querySelector(".jarvis-circle");
+  const status = document.getElementById("status");
+
+  circle.classList.add("active");
+  status.innerText = "Listening...";
+
+  speak("Jarvis activated. How can I help you?");
+
+  startListening();
+}
+
+function startListening() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "en-US";
+
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    const text = event.results[0][0].transcript;
+    respond(text);
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("status").innerText = "Error listening. Try again.";
+  };
+}
+
+function respond(input) {
+  input = input.toLowerCase();
+  let response = "";
+
+  if (input.includes("hello")) response = "Hello sir";
+  else if (input.includes("time")) response = new Date().toLocaleTimeString();
+  else if (input.includes("your name")) response = "I am Jarvis";
+  else response = "I did not understand that";
+
+  document.getElementById("status").innerText = response;
+  speak(response);
+}

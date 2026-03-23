@@ -1,0 +1,58 @@
+body {
+  margin: 0;
+  background: black;
+  font-family: Arial;
+  color: cyan;
+  text-align: center;
+}
+
+.container {
+  margin-top: 50px;
+}
+
+h1 {
+  font-size: 40px;
+  text-shadow: 0 0 20px cyan;
+}
+
+/* JARVIS CIRCLE */
+.jarvis-circle {
+  margin: 40px auto;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 0 30px cyan;
+  transition: 0.3s;
+}
+
+.jarvis-circle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 60px cyan;
+}
+
+.jarvis-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Glow animation when active */
+.active {
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px cyan;
+  }
+  to {
+    box-shadow: 0 0 60px cyan;
+  }
+}
+
+#status {
+  font-size: 18px;
+  margin-top: 20px;
+}

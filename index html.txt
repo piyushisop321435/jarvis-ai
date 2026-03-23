@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JARVIS AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>J.A.R.V.I.S</h1>
+
+  <!-- JARVIS IMAGE BUTTON -->
+  <div class="jarvis-circle" onclick="activateJarvis()">
+    <img src="jarvis.png" alt="Jarvis">
+  </div>
+
+  <p id="status">Click to activate</p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
